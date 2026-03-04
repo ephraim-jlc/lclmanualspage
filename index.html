@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — Domestic Gas Safety Training Manual | LCL Awards</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    color: #222;
+  }
+
+  /* ── WIREFRAME TOKENS ── */
+  :root {
+    --border: #aaa;
+    --box-bg: #e4e4e4;
+    --box-dark: #ccc;
+    --box-mid: #d8d8d8;
+    --box-light: #ebebeb;
+    --box-white: #fff;
+    --label-color: #666;
+    --heading-color: #111;
+    --text-color: #444;
+    --placeholder-bg: #d0d0d0;
+  }
+
+  /* ── WIREFRAME ANNOTATION LABEL ── */
+  .wf-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    border: 1px dashed var(--border);
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    margin-bottom: 0.6rem;
+    background: #fff;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--box-dark);
+    border-bottom: 2px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--label-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--box-dark);
+    border-bottom: 2px solid var(--border);
+    padding: 3.5rem 2rem 4rem;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3rem;
+    align-items: center;
+  }
+  .wf-badge {
+    display: inline-block;
+    background: var(--box-light);
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+  .hero-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    line-height: 1.05;
+    margin-bottom: 0.85rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+  }
+  .wf-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  .wf-tag {
+    background: var(--box-light);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--label-color);
+    padding: 0.25rem 0.6rem;
+    letter-spacing: 0.5px;
+  }
+  .wf-ctas { display: flex; gap: 0.75rem; }
+  .wf-btn-primary {
+    background: var(--box-mid);
+    border: 2px solid #888;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .wf-btn-secondary {
+    background: var(--box-white);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--label-color);
+    padding: 0.7rem 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Book placeholder */
+  .wf-book-placeholder {
+    background: var(--placeholder-bg);
+    border: 2px solid var(--border);
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--label-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .wf-book-placeholder::before {
+    content: '';
+    width: 40px; height: 40px;
+    border: 2px solid var(--border);
+    background: var(--box-light);
+    display: block;
+  }
+
+  /* ── SPEC STRIP ── */
+  .spec-strip {
+    background: var(--box-mid);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+  }
+  .spec-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+  .spec-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-color);
+    font-weight: 600;
+  }
+  .spec-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 1px solid #888;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 4rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ── THREE-PANEL ── */
+  .three-panel-wf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+  }
+  .panel-wf {
+    padding: 2.5rem 2rem;
+    background: var(--box-white);
+  }
+  .panel-wf:first-child {
+    border-right: 1px solid var(--border);
+  }
+
+  /* ── TEXT STYLES ── */
+  .section-label-wf {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    margin-bottom: 0.5rem;
+  }
+  h2.wf-h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+  h3.wf-h3 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+  .wf-body {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    line-height: 1.7;
+    margin-bottom: 0.85rem;
+  }
+  .wf-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.75rem 0;
+  }
+  .wf-sub-lead {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+  }
+  .wf-spec-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .wf-spec-list li {
+    font-size: 0.82rem;
+    color: var(--text-color);
+    line-height: 1.55;
+    padding-left: 0.9rem;
+    position: relative;
+  }
+  .wf-spec-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #888;
+  }
+
+  /* ── IMAGE VIEWER WIREFRAME ── */
+  .viewer-wf-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--label-color);
+    margin-bottom: 0.85rem;
+  }
+  .viewer-wf-main {
+    background: var(--placeholder-bg);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .viewer-wf-main-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--label-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  /* X-mark placeholder */
+  .viewer-wf-main::before,
+  .viewer-wf-main::after {
+    content: '';
+    position: absolute;
+    background: var(--border);
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    transform: rotate(10deg);
+  }
+  .viewer-wf-main::after { transform: rotate(-10deg); }
+  .viewer-wf-caption {
+    font-size: 0.75rem;
+    color: var(--label-color);
+    font-style: italic;
+    margin-bottom: 0.85rem;
+    min-height: 2em;
+  }
+  .viewer-wf-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  .viewer-wf-btn {
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    color: var(--heading-color);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .viewer-wf-dots { display: flex; gap: 0.35rem; align-items: center; }
+  .viewer-wf-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+  }
+  .viewer-wf-dot.active { background: #888; }
+  .viewer-wf-thumbs { display: flex; gap: 0.4rem; }
+  .viewer-wf-thumb {
+    flex: 1;
+    aspect-ratio: 4/3;
+    background: var(--placeholder-bg);
+    border: 1px solid var(--border);
+  }
+  .viewer-wf-thumb.active { border: 2px solid #666; }
+
+  /* ── TABLE SECTION ── */
+  .quals-section {
+    background: var(--box-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem;
+  }
+  .section-lead-wf {
+    font-size: 0.88rem;
+    color: var(--text-color);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .wf-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+  }
+  .wf-table thead tr { background: var(--box-mid); }
+  .wf-table thead th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--heading-color);
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .wf-table tbody tr { border-bottom: 1px solid var(--border); }
+  .wf-table tbody tr:nth-child(even) { background: var(--box-light); }
+  .wf-table tbody td {
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    vertical-align: middle;
+  }
+  .wf-table tbody td:first-child { font-weight: 700; text-decoration: underline; color: var(--heading-color); }
+  .wf-pill {
+    display: inline-block;
+    background: var(--box-mid);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--label-color);
+    padding: 0.18rem 0.55rem;
+    border-radius: 20px;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-wf {
+    background: var(--box-mid);
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .cta-wf h2 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    margin-bottom: 0.75rem;
+  }
+  .cta-wf p {
+    font-size: 0.88rem;
+    color: var(--text-color);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .cta-wf-buttons { display: flex; gap: 0.75rem; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--box-dark);
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--label-color);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .wf-book-placeholder { display: none; }
+    .three-panel-wf { grid-template-columns: 1fr; }
+    .panel-wf:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="wf-badge">ACS Domestic Manual</div>
+      <h1 class="hero-title">Domestic Gas<br>Safety Training<br>Manual</h1>
+      <p class="hero-subtitle">A comprehensive ACS domestic gas training resource for engineers preparing for core domestic gas assessments and appliance categories. Built for real working environments.</p>
+      <div class="wf-tags">
+        <span class="wf-tag">CCN1</span>
+        <span class="wf-tag">CENWAT</span>
+        <span class="wf-tag">CKR1</span>
+        <span class="wf-tag">HTR1</span>
+        <span class="wf-tag">MET1</span>
+        <span class="wf-tag">CPA1</span>
+      </div>
+      <div class="wf-ctas">
+        <a href="#" class="wf-btn-primary">Find a Centre Near Me</a>
+        <a href="#" class="wf-btn-secondary">View Qualifications</a>
+      </div>
+    </div>
+    <div class="wf-book-placeholder">
+      <span>Book Cover<br>Image</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPEC STRIP -->
+<div class="spec-strip">
+  <div class="spec-strip-inner">
+    <div class="spec-item"><div class="spec-dot"></div>A5 Portable Format</div>
+    <div class="spec-item"><div class="spec-dot"></div>Spiral Bound</div>
+    <div class="spec-item"><div class="spec-dot"></div>Laminated Covers</div>
+    <div class="spec-item"><div class="spec-dot"></div>Assessment + On-Site Reference</div>
+    <div class="spec-item"><div class="spec-dot"></div>Via Approved Centres</div>
+  </div>
+</div>
+
+<!-- THREE-PANEL -->
+<div class="three-panel-wf">
+
+  <!-- PANEL 1: Inside the Manual -->
+  <div class="panel-wf">
+    <div class="section-label-wf">Inside the Manual</div>
+    <h2 class="wf-h2">What You'll Find</h2>
+    <p class="wf-body">The Domestic Gas Safety Training Manual is a comprehensive ACS domestic gas training resource supporting engineers undertaking CCN1 and appliance assessments including boilers, cookers, gas fires, water heaters, warm air heaters and gas meters. It is structured to reflect the current domestic ACS syllabus and day-to-day engineering practice.</p>
+    <p class="wf-body">This manual covers gas safety legislation, combustion principles, gas pipework design, tightness testing and purging, ventilation requirements, chimney systems, appliance controls and commissioning procedures. Clear technical explanations are aligned with British Standards, IGEM guidance and GS(I&U)R requirements, ensuring engineers can confidently apply compliance knowledge in domestic installations.</p>
+    <p class="wf-body">Designed for both assessment preparation and ongoing professional use, this manual serves as a reliable technical reference that supports safe working practices, regulatory compliance and continued professional development within the domestic gas sector.</p>
+
+    <hr class="wf-divider">
+
+    <h3 class="wf-h3">Manual Specifications</h3>
+    <p class="wf-sub-lead"><strong>Built for the Job</strong> — Designed for engineers working in the field as much as in the classroom.</p>
+    <ul class="wf-spec-list">
+      <li><strong>A5 Format:</strong> Compact and portable design, to fit in a work bag, toolbox, or jacket pocket.</li>
+      <li><strong>Spiral Bound:</strong> Lies flat on a bench for hands-free reference.</li>
+      <li><strong>Laminated Cover:</strong> Durable finish suitable for workshop and site conditions.</li>
+      <li><strong>Dual Purpose:</strong> Structured for both ACS assessment preparation and day-to-day use on-site as a reference.</li>
+    </ul>
+  </div>
+
+  <!-- PANEL 2: Image Viewer -->
+  <div class="panel-wf">
+    <div class="viewer-wf-label">Page Examples</div>
+
+    <div class="viewer-wf-main">
+      <div class="viewer-wf-main-label">Image Placeholder<br>Front Cover</div>
+    </div>
+
+    <div class="viewer-wf-caption">Front cover showing LCL Awards branding and qualification scope.</div>
+
+    <div class="viewer-wf-controls">
+      <div class="viewer-wf-btn">&#8592;</div>
+      <div class="viewer-wf-dots">
+        <div class="viewer-wf-dot active"></div>
+        <div class="viewer-wf-dot"></div>
+        <div class="viewer-wf-dot"></div>
+        <div class="viewer-wf-dot"></div>
+        <div class="viewer-wf-dot"></div>
+      </div>
+      <div class="viewer-wf-btn">&#8594;</div>
+    </div>
+
+    <div class="viewer-wf-thumbs">
+      <div class="viewer-wf-thumb active"></div>
+      <div class="viewer-wf-thumb"></div>
+      <div class="viewer-wf-thumb"></div>
+      <div class="viewer-wf-thumb"></div>
+      <div class="viewer-wf-thumb"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- QUALIFICATIONS TABLE -->
+<section class="quals-section">
+  <div class="section-inner">
+    <div class="section-label-wf">Assessments Covered</div>
+    <h2 class="wf-h2">Qualifications &amp; ACS Assessments</h2>
+    <p class="section-lead-wf">This manual aligns with the technical knowledge requirements for the following domestic ACS assessments and appliance categories.</p>
+    <table class="wf-table">
+      <thead>
+        <tr>
+          <th>Assessment</th>
+          <th>Appliance / Area Covered</th>
+          <th>Typical Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#">CCN1</a></td>
+          <td>Core Domestic Gas Safety</td>
+          <td><span class="wf-pill">Initial &amp; Reassessment</span></td>
+        </tr>
+        <tr>
+          <td><a href="#">CENWAT</a></td>
+          <td>Central Heating Boilers &amp; Water Heaters</td>
+          <td><span class="wf-pill">Appliance Certification</span></td>
+        </tr>
+        <tr>
+          <td><a href="#">CKR1</a></td>
+          <td>Domestic Cookers</td>
+          <td><span class="wf-pill">Appliance Certification</span></td>
+        </tr>
+        <tr>
+          <td><a href="#">HTR1</a></td>
+          <td>Gas Fires &amp; Wall Heaters</td>
+          <td><span class="wf-pill">Appliance Certification</span></td>
+        </tr>
+        <tr>
+          <td><a href="#">MET1</a></td>
+          <td>Gas Meters</td>
+          <td><span class="wf-pill">Meter Installation</span></td>
+        </tr>
+        <tr>
+          <td><a href="#">CPA1</a></td>
+          <td>Combustion Performance Analysis</td>
+          <td><span class="wf-pill">Flue Gas Analysis</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-wf">
+  <h2>How to Obtain This Manual</h2>
+  <p>LCL Awards does not sell training manuals directly. The Domestic Gas Safety Training Manual is supplied through LCL Awards Approved Training Centres and is typically provided as part of a Managed Learning Programme, domestic gas course or ACS reassessment preparation. An Approved Centre can confirm whether this manual is appropriate for your qualification pathway and advise on availability.</p>
+  <div class="cta-wf-buttons">
+    <a href="#" class="wf-btn-primary">Find a Centre Near Me</a>
+    <a href="#" class="wf-btn-secondary">View Domestic Gas Qualifications</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 LCL Awards. All rights reserved. | Training materials supplied via Approved Centres only.
+</footer>
+
+</body>
+</html>
